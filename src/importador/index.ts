@@ -1,7 +1,7 @@
 import ExcelJS from "exceljs";
 import { aSlug, type Catalogo, type Problema, type Producto } from "../modelo.js";
 import { COLUMNAS, NOMBRE_HOJA_PRODUCTOS, claveDeEncabezado, type ClaveColumna } from "../plantilla/columnas.js";
-import { booleano, enlaces, esEnlaceValido, lista, numero, texto, type ValorCelda } from "./valores.js";
+import { booleano, codigoBarrasValido, enlaces, esEnlaceValido, lista, numero, texto, type ValorCelda } from "./valores.js";
 
 type FilaCruda = { numero: number; celdas: Partial<Record<ClaveColumna, ValorCelda>> };
 
@@ -224,6 +224,14 @@ function validarCatalogo(productos: Producto[], problemas: Problema[]) {
         if (skus.has(v.sku)) {
           problemas.push({ nivel: "error", fila: v.fila, producto: p.id, mensaje: `El SKU «${v.sku}» está repetido (también en la fila ${skus.get(v.sku)}).` });
         } else skus.set(v.sku, v.fila);
+      }
+      if (v.codigoBarras && !codigoBarrasValido(v.codigoBarras)) {
+        problemas.push({
+          nivel: "aviso",
+          fila: v.fila,
+          producto: p.id,
+          mensaje: `El código de barras «${v.codigoBarras}» no tiene un dígito verificador EAN-13/UPC válido. Revísalo; Google Shopping puede rechazarlo.`,
+        });
       }
     }
     if (p.tituloSeo && p.tituloSeo.length > 70) {
