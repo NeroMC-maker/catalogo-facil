@@ -6,6 +6,7 @@ import { crearProveedor, type ConfigIa } from "../ia/configurar.js";
 import { completarCatalogo, type Idioma } from "../ia/index.js";
 import { importarArchivo } from "../importador/index.js";
 import type { Producto } from "../modelo.js";
+import type { IdiomaPlantilla } from "../plantilla/columnas.js";
 import { crearPlantilla, escribirCatalogo } from "../plantilla/excel.js";
 
 const LIMITE = 25 * 1024 * 1024;
@@ -22,6 +23,9 @@ async function leerCuerpo(req: IncomingMessage): Promise<Buffer> {
   }
   return Buffer.concat(partes);
 }
+
+/** La plantilla existe en español y en portugués; cualquier otro valor usa español. */
+const idiomaPlantilla = (v: string | null | undefined): IdiomaPlantilla => (v === "pt" ? "pt" : "es");
 
 const json = (res: ServerResponse, estado: number, datos: unknown) => {
   res.writeHead(estado, { "content-type": "application/json; charset=utf-8" });
@@ -46,8 +50,10 @@ async function manejar(req: IncomingMessage, res: ServerResponse) {
   }
 
   if (ruta === "GET /api/plantilla") {
-    res.writeHead(200, { "content-type": XLSX, "content-disposition": 'attachment; filename="plantilla-catalogo.xlsx"' });
-    res.end(await crearPlantilla());
+    const idioma = idiomaPlantilla(url.searchParams.get("idioma"));
+    const nombre = idioma === "pt" ? "planilha-catalogo.xlsx" : "plantilla-catalogo.xlsx";
+    res.writeHead(200, { "content-type": XLSX, "content-disposition": `attachment; filename="${nombre}"` });
+    res.end(await crearPlantilla(idioma));
     return;
   }
 
@@ -85,9 +91,9 @@ async function manejar(req: IncomingMessage, res: ServerResponse) {
   }
 
   if (ruta === "POST /api/excel") {
-    const { productos } = JSON.parse((await leerCuerpo(req)).toString("utf8")) as { productos: Producto[] };
+    const { productos, idioma } = JSON.parse((await leerCuerpo(req)).toString("utf8")) as { productos: Producto[]; idioma?: string };
     res.writeHead(200, { "content-type": XLSX, "content-disposition": 'attachment; filename="catalogo-completado.xlsx"' });
-    res.end(await escribirCatalogo(productos));
+    res.end(await escribirCatalogo(productos, idiomaPlantilla(idioma)));
     return;
   }
 

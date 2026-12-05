@@ -4,6 +4,8 @@
  * completado por la IA.
  */
 
+import { TEXTOS_PT } from "./columnas-pt.js";
+
 export type ClaveColumna =
   | "id"
   | "nombre"
@@ -222,9 +224,20 @@ export function normalizarEncabezado(texto: string): string {
     .trim();
 }
 
+/** Idiomas de la plantilla: español (por defecto) y portugués de Brasil. */
+export type IdiomaPlantilla = "es" | "pt";
+
+/** Las columnas con los títulos, ayudas y listas en el idioma pedido. */
+export function columnasEn(idioma: IdiomaPlantilla = "es"): Columna[] {
+  if (idioma === "es") return COLUMNAS;
+  return COLUMNAS.map((c) => ({ ...c, ...TEXTOS_PT[c.clave] }));
+}
+
 const indice = new Map<string, ClaveColumna>();
 for (const c of COLUMNAS) {
   indice.set(normalizarEncabezado(c.titulo), c.clave);
+  // También reconocemos los títulos de la plantilla en portugués.
+  indice.set(normalizarEncabezado(TEXTOS_PT[c.clave].titulo), c.clave);
   for (const a of c.alias ?? []) indice.set(normalizarEncabezado(a), c.clave);
 }
 
@@ -233,3 +246,4 @@ export function claveDeEncabezado(texto: string): ClaveColumna | undefined {
 }
 
 export const NOMBRE_HOJA_PRODUCTOS = "Productos";
+export const NOMBRES_HOJA_PRODUCTOS: Record<IdiomaPlantilla, string> = { es: NOMBRE_HOJA_PRODUCTOS, pt: "Produtos" };

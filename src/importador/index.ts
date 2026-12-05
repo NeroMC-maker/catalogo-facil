@@ -1,6 +1,6 @@
 import ExcelJS from "exceljs";
 import { aSlug, type Catalogo, type Problema, type Producto } from "../modelo.js";
-import { COLUMNAS, NOMBRE_HOJA_PRODUCTOS, claveDeEncabezado, type ClaveColumna } from "../plantilla/columnas.js";
+import { COLUMNAS, NOMBRE_HOJA_PRODUCTOS, NOMBRES_HOJA_PRODUCTOS, claveDeEncabezado, type ClaveColumna } from "../plantilla/columnas.js";
 import { booleano, enlaces, esEnlaceValido, lista, numero, texto, type ValorCelda } from "./valores.js";
 
 type FilaCruda = { numero: number; celdas: Partial<Record<ClaveColumna, ValorCelda>> };
@@ -251,6 +251,7 @@ async function leerXlsx(datos: Buffer): Promise<ValorCelda[][]> {
   await libro.xlsx.load(datos as unknown as ArrayBuffer);
   const hoja =
     libro.getWorksheet(NOMBRE_HOJA_PRODUCTOS) ??
+    libro.getWorksheet(NOMBRES_HOJA_PRODUCTOS.pt) ??
     libro.worksheets.find((h) => {
       const fila = h.getRow(1).values as unknown[];
       return fila.some((c) => typeof c === "string" && claveDeEncabezado(c) === "nombre");

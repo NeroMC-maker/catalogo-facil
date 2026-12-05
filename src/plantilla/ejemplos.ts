@@ -48,3 +48,52 @@ export const EJEMPLOS: Producto[] = [
     preguntasIa: [],
   },
 ];
+
+/** Los mismos ejemplos para la plantilla en portugués (Brasil). */
+export const EJEMPLOS_PT: Producto[] = [
+  {
+    id: "camiseta-basica",
+    nombre: "Camiseta básica de algodão",
+    marca: "Algodão Nativo",
+    categoria: "Roupas > Camisetas",
+    etiquetas: ["algodão", "unissex"],
+    opciones: ["Tamanho", "Cor"],
+    variantes: [
+      { valores: ["P", "Preto"], precio: 49.9, precioAntes: 59.9, sku: "CAM-P-PRE", stock: 10, pesoKg: 0.2, imagen: "https://example.com/fotos/camiseta-preta.jpg" },
+      { valores: ["M", "Preto"], precio: 49.9, precioAntes: 59.9, sku: "CAM-M-PRE", stock: 15, pesoKg: 0.2, imagen: "https://example.com/fotos/camiseta-preta.jpg" },
+      { valores: ["P", "Branco"], precio: 49.9, sku: "CAM-P-BRA", stock: 8, pesoKg: 0.2, imagen: "https://example.com/fotos/camiseta-branca.jpg" },
+      { valores: ["M", "Branco"], precio: 49.9, sku: "CAM-M-BRA", stock: 0, pesoKg: 0.2, imagen: "https://example.com/fotos/camiseta-branca.jpg" },
+    ],
+    imagenes: ["https://example.com/fotos/camiseta-preta.jpg", "https://example.com/fotos/camiseta-branca.jpg"],
+    estado: "borrador",
+    fisico: true,
+    notasIa: "100% algodão penteado de 180 g. Corte reto unissex. Gola redonda reforçada. Lavar com água fria, não usar secadora. Feita no Brasil.",
+    preguntasIa: [],
+  },
+  {
+    id: "caneca-ceramica-350",
+    nombre: "Caneca de cerâmica 350 ml",
+    categoria: "Casa > Cozinha",
+    etiquetas: [],
+    opciones: [],
+    variantes: [{ valores: [], precio: 39.9, sku: "CANECA-350", stock: 40, pesoKg: 0.35 }],
+    imagenes: ["https://example.com/fotos/caneca.jpg"],
+    estado: "publicado",
+    fisico: true,
+    notasIa: "Cerâmica esmaltada feita à mão. Pode ir ao micro-ondas e à lava-louças. Capacidade de 350 ml. Cada peça tem pequenas variações de cor.",
+    preguntasIa: [],
+  },
+  {
+    id: "guia-receitas-veganas",
+    nombre: "Guia digital: 30 receitas veganas",
+    descripcion: "Um PDF com 30 receitas fáceis para a semana toda.",
+    etiquetas: ["ebook", "receitas"],
+    opciones: [],
+    variantes: [{ valores: [], precio: 29.9 }],
+    imagenes: ["https://example.com/fotos/guia.jpg"],
+    estado: "borrador",
+    fisico: false,
+    notasIa: "PDF de 64 páginas, download imediato. Inclui lista de compras da semana.",
+    preguntasIa: [],
+  },
+];

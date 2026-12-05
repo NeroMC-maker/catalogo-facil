@@ -3,7 +3,7 @@ import { aplicarResultado, completarCatalogo, type ProveedorIa } from "../src/ia
 import { importarArchivo, importarTabla, leerCsv } from "../src/importador/index.js";
 import { numero } from "../src/importador/valores.js";
 import { shopify, tiendanube, woocommerce } from "../src/exportadores/index.js";
-import { EJEMPLOS } from "../src/plantilla/ejemplos.js";
+import { EJEMPLOS, EJEMPLOS_PT } from "../src/plantilla/ejemplos.js";
 import { crearPlantilla, escribirCatalogo } from "../src/plantilla/excel.js";
 
 const encabezados = ["ID producto", "Nombre *", "Opción 1 nombre", "Opción 1 valor", "Precio *", "Precio antes", "SKU", "Stock", "Imágenes"];
@@ -43,6 +43,35 @@ describe("importador", () => {
     const c = await importarArchivo(await crearPlantilla(), "plantilla.xlsx");
     expect(c.productos).toEqual([]);
     expect(c.problemas.filter((x) => x.nivel === "error")).toEqual([]);
+  });
+
+  it("la plantilla en portugués se crea vacía y se vuelve a leer igual que la española", async () => {
+    const vacia = await importarArchivo(await crearPlantilla("pt"), "planilha.xlsx");
+    expect(vacia.productos).toEqual([]);
+    expect(vacia.problemas).toEqual([]);
+
+    const c = await importarArchivo(await escribirCatalogo(structuredClone(EJEMPLOS_PT), "pt"), "x.xlsx");
+    expect(c.problemas.filter((x) => x.nivel === "error")).toEqual([]);
+    expect(c.productos.map((p) => p.id)).toEqual(["camiseta-basica", "caneca-ceramica-350", "guia-receitas-veganas"]);
+    const camiseta = c.productos[0];
+    expect(camiseta.opciones).toEqual(["Tamanho", "Cor"]);
+    expect(camiseta.variantes[0]).toMatchObject({ valores: ["P", "Preto"], precio: 49.9, precioAntes: 59.9, sku: "CAM-P-PRE", stock: 10 });
+    // «Rascunho», «Publicado», «Sim» y «Não» se leen como en español.
+    expect(c.productos.map((p) => [p.estado, p.fisico])).toEqual([
+      ["borrador", true],
+      ["publicado", true],
+      ["borrador", false],
+    ]);
+  });
+
+  it("reconoce los encabezados en portugués de una tabla cualquiera", () => {
+    const c = importarTabla([
+      ["ID do produto", "Nome *", "Preço *", "Estoque", "Status", "Produto físico?"],
+      ["caneca", "Caneca", "39,90", "5", "Publicado", "Não"],
+    ]);
+    expect(c.problemas.filter((x) => x.nivel === "error")).toEqual([]);
+    expect(c.productos[0]).toMatchObject({ id: "caneca", nombre: "Caneca", estado: "publicado", fisico: false });
+    expect(c.productos[0].variantes[0]).toMatchObject({ precio: 39.9, stock: 5 });
   });
 
   it("reporta los errores por fila", () => {

@@ -41,8 +41,9 @@ export function numero(v: ValorCelda): number | undefined {
   return Number.isFinite(n) ? n : NaN;
 }
 
-const SI = new Set(["si", "sí", "s", "yes", "y", "true", "verdadero", "x", "1", "publicado", "activo", "visible"]);
-const NO = new Set(["no", "n", "false", "falso", "0", "borrador", "oculto", "inactivo"]);
+// Incluye las respuestas de la plantilla en portugués: Sim/Não, Publicado/Rascunho.
+const SI = new Set(["si", "sí", "s", "yes", "y", "true", "verdadero", "x", "1", "publicado", "activo", "visible", "sim", "ativo", "visível"]);
+const NO = new Set(["no", "n", "false", "falso", "0", "borrador", "oculto", "inactivo", "não", "nao", "rascunho", "inativo"]);
 
 /** Devuelve true/false, o `undefined` si la celda está vacía o no se entiende. */
 export function booleano(v: ValorCelda): boolean | undefined {

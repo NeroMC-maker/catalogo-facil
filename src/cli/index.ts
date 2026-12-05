@@ -16,6 +16,7 @@ Catálogo Fácil: de un Excel a tu tienda online.
 
 Uso:
   catalogo-facil plantilla [archivo.xlsx]      Crea la plantilla con instrucciones y ejemplos.
+                                               Con --idioma pt, la crea en portugués (Brasil).
   catalogo-facil revisar <archivo>             Revisa el Excel y muestra los errores por fila.
   catalogo-facil ia <archivo>                  Completa descripciones, categorías, etiquetas y SEO con IA.
   catalogo-facil exportar <archivo>            Crea los CSV para Shopify, Tiendanube y WooCommerce.
@@ -89,8 +90,9 @@ async function main() {
 
   switch (comando) {
     case "plantilla": {
-      const destino = archivo ?? "plantilla-catalogo.xlsx";
-      await writeFile(destino, await crearPlantilla());
+      const idioma = op.idioma === "pt" ? "pt" : "es";
+      const destino = archivo ?? (idioma === "pt" ? "planilha-catalogo.xlsx" : "plantilla-catalogo.xlsx");
+      await writeFile(destino, await crearPlantilla(idioma));
       console.log(`✓ Plantilla creada: ${destino}\n  Ábrela, lee la hoja «Instrucciones» y llena la hoja «Productos».`);
       break;
     }
@@ -142,7 +144,7 @@ async function main() {
       }
 
       const destino = op.salida ?? archivo!.replace(/(\.xlsx|\.csv)?$/i, "-completado.xlsx");
-      await writeFile(destino, await escribirCatalogo(catalogo.productos));
+      await writeFile(destino, await escribirCatalogo(catalogo.productos, op.idioma === "pt" ? "pt" : "es"));
       const pendientes = catalogo.productos.filter((p) => p.preguntasIa.length).length;
       console.log(`\n✓ ${resumen.completados} producto(s) completados. Excel guardado en: ${destino}`);
       if (pendientes) console.log(`  ${pendientes} producto(s) tienen preguntas en la columna «Preguntas de la IA».`);

@@ -73,49 +73,52 @@
 </head>
 <body>
 <header>
-  <h1>Catálogo Fácil</h1>
-  <p>De un Excel a tu tienda en Shopify, Tiendanube o WooCommerce, con descripciones y SEO hechos por IA.</p>
+  <div class="fila" style="justify-content:space-between">
+    <h1>Catálogo Fácil</h1>
+    <select id="lang" aria-label="Idioma / Idioma da página" style="width:auto"><option value="es">Español</option><option value="pt">Português (Brasil)</option></select>
+  </div>
+  <p data-t="lema">De un Excel a tu tienda en Shopify, Tiendanube o WooCommerce, con descripciones y SEO hechos por IA.</p>
 </header>
 <main>
   <section id="paso1">
-    <h2><span class="n">1</span>Llena la plantilla</h2>
-    <p class="ayuda">Trae instrucciones paso a paso y 3 productos de ejemplo. Lo único obligatorio es ID, nombre y precio.</p>
-    <a class="boton" href="/api/plantilla">Descargar plantilla de Excel</a>
+    <h2><span class="n">1</span><span data-t="paso1">Llena la plantilla</span></h2>
+    <p class="ayuda" data-t="paso1Ayuda">Trae instrucciones paso a paso y 3 productos de ejemplo. Lo único obligatorio es ID, nombre y precio.</p>
+    <a class="boton" id="linkPlantilla" href="/api/plantilla" data-t="descargarPlantilla">Descargar plantilla de Excel</a>
   </section>
 
   <section id="paso2">
-    <h2><span class="n">2</span>Sube tu Excel</h2>
-    <p class="ayuda">Revisamos fila por fila y te decimos qué arreglar. Tus datos no salen de este computador.</p>
+    <h2><span class="n">2</span><span data-t="paso2">Sube tu Excel</span></h2>
+    <p class="ayuda" data-t="paso2Ayuda">Revisamos fila por fila y te decimos qué arreglar. Tus datos no salen de este computador.</p>
     <label class="zona" id="zona">
       <input type="file" id="archivo" accept=".xlsx,.csv" hidden>
-      <strong>Arrastra tu archivo aquí</strong> o haz clic para elegirlo (.xlsx o .csv)
+      <strong data-t="arrastra">Arrastra tu archivo aquí</strong> <span data-t="oClic">o haz clic para elegirlo (.xlsx o .csv)</span>
     </label>
     <div id="revision"></div>
   </section>
 
   <section id="paso3" class="bloqueado">
-    <h2><span class="n">3</span>Completa con IA</h2>
-    <p class="ayuda">La IA escribe lo que dejaste vacío: descripción, categoría, etiquetas y SEO. No toca lo que tú escribiste. Si le falta un dato, te pregunta.</p>
+    <h2><span class="n">3</span><span data-t="paso3">Completa con IA</span></h2>
+    <p class="ayuda" data-t="paso3Ayuda">La IA escribe lo que dejaste vacío: descripción, categoría, etiquetas y SEO. No toca lo que tú escribiste. Si le falta un dato, te pregunta.</p>
     <div class="config">
-      <label>Servicio de IA
+      <label><span data-t="servicio">Servicio de IA</span>
         <select id="proveedor">
           <option value="claude">Claude (Anthropic)</option>
-          <option value="openai">OpenAI u otro compatible</option>
-          <option value="ollama">Ollama (gratis, en tu computador)</option>
+          <option value="openai" data-t="openai">OpenAI u otro compatible</option>
+          <option value="ollama" data-t="ollama">Ollama (gratis, en tu computador)</option>
         </select>
       </label>
-      <label>API key <input id="apiKey" type="password" placeholder="Vacío = usar la del sistema" autocomplete="off"></label>
-      <label>Modelo <input id="modelo" placeholder="Por defecto del servicio"></label>
-      <label id="campoUrl" hidden>Dirección del servicio <input id="url" placeholder="http://localhost:11434/v1"></label>
-      <label>Tono de tu marca <input id="tono" placeholder="Ej.: cercano y divertido"></label>
-      <label>País donde vendes <input id="mercado" placeholder="Ej.: Colombia"></label>
-      <label>Idioma
-        <select id="idioma"><option value="es">Español</option><option value="pt">Portugués</option><option value="en">Inglés</option></select>
+      <label>API key <input id="apiKey" type="password" placeholder="Vacío = usar la del sistema" data-t-placeholder="apiKeyPh" autocomplete="off"></label>
+      <label><span data-t="modelo">Modelo</span> <input id="modelo" placeholder="Por defecto del servicio" data-t-placeholder="modeloPh"></label>
+      <label id="campoUrl" hidden><span data-t="direccion">Dirección del servicio</span> <input id="url" placeholder="http://localhost:11434/v1"></label>
+      <label><span data-t="tono">Tono de tu marca</span> <input id="tono" placeholder="Ej.: cercano y divertido" data-t-placeholder="tonoPh"></label>
+      <label><span data-t="mercado">País donde vendes</span> <input id="mercado" placeholder="Ej.: Colombia" data-t-placeholder="mercadoPh"></label>
+      <label><span data-t="idiomaTextos">Idioma</span>
+        <select id="idioma"><option value="es" data-t="es">Español</option><option value="pt" data-t="pt">Portugués</option><option value="en" data-t="en">Inglés</option></select>
       </label>
     </div>
     <div class="fila">
-      <button id="btnIa">Completar con IA</button>
-      <label class="fila" style="color:var(--tinta);font-size:14px"><input type="checkbox" id="sobrescribir" style="width:auto"> Reescribir también lo que ya tiene texto</label>
+      <button id="btnIa" data-t="completar">Completar con IA</button>
+      <label class="fila" style="color:var(--tinta);font-size:14px"><input type="checkbox" id="sobrescribir" style="width:auto"> <span data-t="sobrescribir">Reescribir también lo que ya tiene texto</span></label>
     </div>
     <div class="barra" id="barra"><i></i></div>
     <div id="estadoIa"></div>
@@ -123,13 +126,13 @@
   </section>
 
   <section id="paso4" class="bloqueado">
-    <h2><span class="n">4</span>Descarga para tu tienda</h2>
-    <p class="ayuda">Solo se exportan los productos sin errores. Puedes bajar también el Excel completado para guardarlo o seguir editándolo.</p>
+    <h2><span class="n">4</span><span data-t="paso4">Descarga para tu tienda</span></h2>
+    <p class="ayuda" data-t="paso4Ayuda">Solo se exportan los productos sin errores. Puedes bajar también el Excel completado para guardarlo o seguir editándolo.</p>
     <div class="plataformas" id="plataformas"></div>
-    <p style="margin-top:14px"><button class="sec" id="btnExcel">Descargar Excel completado</button></p>
+    <p style="margin-top:14px"><button class="sec" id="btnExcel" data-t="descargarExcel">Descargar Excel completado</button></p>
   </section>
 </main>
-<footer>Catálogo Fácil · código abierto (MIT)</footer>
+<footer data-t="pie">Catálogo Fácil · código abierto (MIT)</footer>
 
 <script>
 const $ = (s) => document.querySelector(s);
@@ -141,6 +144,154 @@ const PLATAFORMAS = [
 ];
 let catalogo = null;
 
+// ---------- Idioma de la página: español o portugués (Brasil) ----------
+const TEXTOS = {
+  es: {
+    lema: "De un Excel a tu tienda en Shopify, Tiendanube o WooCommerce, con descripciones y SEO hechos por IA.",
+    paso1: "Llena la plantilla",
+    paso1Ayuda: "Trae instrucciones paso a paso y 3 productos de ejemplo. Lo único obligatorio es ID, nombre y precio.",
+    descargarPlantilla: "Descargar plantilla de Excel",
+    paso2: "Sube tu Excel",
+    paso2Ayuda: "Revisamos fila por fila y te decimos qué arreglar. Tus datos no salen de este computador.",
+    arrastra: "Arrastra tu archivo aquí",
+    oClic: "o haz clic para elegirlo (.xlsx o .csv)",
+    paso3: "Completa con IA",
+    paso3Ayuda: "La IA escribe lo que dejaste vacío: descripción, categoría, etiquetas y SEO. No toca lo que tú escribiste. Si le falta un dato, te pregunta.",
+    servicio: "Servicio de IA",
+    openai: "OpenAI u otro compatible",
+    ollama: "Ollama (gratis, en tu computador)",
+    apiKeyPh: "Vacío = usar la del sistema",
+    modelo: "Modelo",
+    modeloPh: "Por defecto del servicio",
+    direccion: "Dirección del servicio",
+    tono: "Tono de tu marca",
+    tonoPh: "Ej.: cercano y divertido",
+    mercado: "País donde vendes",
+    mercadoPh: "Ej.: Colombia",
+    idiomaTextos: "Idioma",
+    es: "Español", pt: "Portugués", en: "Inglés",
+    completar: "Completar con IA",
+    sobrescribir: "Reescribir también lo que ya tiene texto",
+    paso4: "Descarga para tu tienda",
+    paso4Ayuda: "Solo se exportan los productos sin errores. Puedes bajar también el Excel completado para guardarlo o seguir editándolo.",
+    descargarExcel: "Descargar Excel completado",
+    pie: "Catálogo Fácil · código abierto (MIT)",
+    revisando: (n) => `Revisando ${n}…`,
+    resumen: (p, v) => `${p} productos · ${v} variantes`,
+    errores: (n) => `${n} errores`,
+    sinErrores: "Sin errores",
+    avisos: (n) => `${n} avisos`,
+    error: "Error", aviso: "Aviso", fila: "fila",
+    puedesSeguir: "Puedes seguir: los productos con errores no se exportan. O corrige el Excel y vuelve a subirlo.",
+    modeloClaude: "Por defecto: claude-opus-5-5", modeloOllama: "Ej.: llama3.1", modeloOpenai: "Ej.: gpt-4o-mini",
+    trabajando: "Trabajando… esto toma unos segundos por producto.",
+    listo: "Listo.",
+    conPreguntas: (n) => ` ${n} producto(s) tienen preguntas para ti: respóndelas abajo.`,
+    revisaTextos: " Revisa los textos abajo; puedes editarlos.",
+    conErrores: "Con errores",
+    preguntas: (n) => `${n} pregunta(s)`,
+    completo: "Completo",
+    faltaCompletar: "Falta completar",
+    necesita: "La IA necesita saber:",
+    tuRespuesta: "Tu respuesta",
+    responder: "Responder y regenerar",
+    variantesDesde: (n, precio) => `${n} variante(s) · desde ${precio}`,
+    sinCategoria: "sin categoría",
+    notasIa: "Notas para la IA",
+    descripcionHtml: "Descripción (HTML)",
+    categoria: "Categoría",
+    etiquetas: "Etiquetas (separadas por coma)",
+    tituloSeo: "Título SEO",
+    descripcionSeo: "Descripción SEO",
+    descargarCsv: "Descargar CSV",
+    nadaQueExportar: "No hay productos sin errores para exportar.",
+    omitidos: (n) => `Se omitieron ${n} producto(s) con errores.`,
+  },
+  pt: {
+    lema: "De uma planilha do Excel para a sua loja na Shopify, Nuvemshop ou WooCommerce, com descrições e SEO feitos por IA.",
+    paso1: "Preencha a planilha",
+    paso1Ayuda: "Ela traz instruções passo a passo e 3 produtos de exemplo. Só é obrigatório o ID, o nome e o preço.",
+    descargarPlantilla: "Baixar a planilha do Excel",
+    paso2: "Envie a sua planilha",
+    paso2Ayuda: "Conferimos linha por linha e dizemos o que corrigir. Os seus dados não saem deste computador.",
+    arrastra: "Arraste o seu arquivo aqui",
+    oClic: "ou clique para escolher (.xlsx ou .csv)",
+    paso3: "Complete com IA",
+    paso3Ayuda: "A IA escreve o que você deixou em branco: descrição, categoria, tags e SEO. Ela não mexe no que você escreveu. Se faltar uma informação, ela pergunta.",
+    servicio: "Serviço de IA",
+    openai: "OpenAI ou outro compatível",
+    ollama: "Ollama (grátis, no seu computador)",
+    apiKeyPh: "Em branco = usar a do sistema",
+    modelo: "Modelo",
+    modeloPh: "Padrão do serviço",
+    direccion: "Endereço do serviço",
+    tono: "Tom da sua marca",
+    tonoPh: "Ex.: próximo e divertido",
+    mercado: "País onde você vende",
+    mercadoPh: "Ex.: Brasil",
+    idiomaTextos: "Idioma dos textos",
+    es: "Espanhol", pt: "Português", en: "Inglês",
+    completar: "Completar com IA",
+    sobrescribir: "Reescrever também o que já tem texto",
+    paso4: "Baixe para a sua loja",
+    paso4Ayuda: "Só os produtos sem erros são exportados. Você também pode baixar a planilha completa para guardar ou continuar editando.",
+    descargarExcel: "Baixar a planilha completa",
+    pie: "Catálogo Fácil · código aberto (MIT)",
+    revisando: (n) => `Conferindo ${n}…`,
+    resumen: (p, v) => `${p} produtos · ${v} variações`,
+    errores: (n) => `${n} erros`,
+    sinErrores: "Sem erros",
+    avisos: (n) => `${n} avisos`,
+    error: "Erro", aviso: "Aviso", fila: "linha",
+    puedesSeguir: "Você pode continuar: os produtos com erros não são exportados. Ou corrija a planilha e envie de novo.",
+    modeloClaude: "Padrão: claude-opus-5-5", modeloOllama: "Ex.: llama3.1", modeloOpenai: "Ex.: gpt-4o-mini",
+    trabajando: "Trabalhando… isso leva alguns segundos por produto.",
+    listo: "Pronto.",
+    conPreguntas: (n) => (n === 1 ? " 1 produto tem perguntas para você: responda abaixo." : ` ${n} produtos têm perguntas para você: responda abaixo.`),
+    revisaTextos: " Confira os textos abaixo; você pode editá-los.",
+    conErrores: "Com erros",
+    preguntas: (n) => (n === 1 ? "1 pergunta" : `${n} perguntas`),
+    completo: "Completo",
+    faltaCompletar: "Falta completar",
+    necesita: "A IA precisa saber:",
+    tuRespuesta: "Sua resposta",
+    responder: "Responder e gerar de novo",
+    variantesDesde: (n, precio) => `${n === 1 ? "1 variação" : `${n} variações`} · a partir de ${precio}`,
+    sinCategoria: "sem categoria",
+    notasIa: "Notas para a IA",
+    descripcionHtml: "Descrição (HTML)",
+    categoria: "Categoria",
+    etiquetas: "Tags (separadas por vírgula)",
+    tituloSeo: "Título SEO",
+    descripcionSeo: "Descrição SEO",
+    descargarCsv: "Baixar CSV",
+    nadaQueExportar: "Não há produtos sem erros para exportar.",
+    omitidos: (n) => (n === 1 ? "1 produto com erros ficou de fora." : `${n} produtos com erros ficaram de fora.`),
+  },
+};
+
+const pedido = new URLSearchParams(location.search).get("lang");
+let lang = TEXTOS[pedido] ? pedido : TEXTOS[localStorage.getItem("catalogo-facil-lang")] ? localStorage.getItem("catalogo-facil-lang")
+  : navigator.language?.toLowerCase().startsWith("pt") ? "pt" : "es";
+const t = (clave, ...args) => { const v = TEXTOS[lang][clave] ?? TEXTOS.es[clave]; return typeof v === "function" ? v(...args) : v; };
+
+function aplicarIdioma() {
+  document.documentElement.lang = lang === "pt" ? "pt-BR" : "es";
+  $("#lang").value = lang;
+  document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
+  document.querySelectorAll("[data-t-placeholder]").forEach((el) => { el.placeholder = t(el.dataset.tPlaceholder); });
+  $("#linkPlantilla").href = lang === "pt" ? "/api/plantilla?idioma=pt" : "/api/plantilla";
+  $("#idioma").value = lang === "pt" ? "pt" : $("#idioma").value === "pt" ? "es" : $("#idioma").value;
+  actualizarModelo();
+  if (catalogo) { pintarRevision(); pintarProductos(); pintarPlataformas(); }
+}
+
+$("#lang").addEventListener("change", () => {
+  lang = $("#lang").value;
+  localStorage.setItem("catalogo-facil-lang", lang);
+  aplicarIdioma();
+});
+
 // ---------- Paso 2: importar ----------
 const zona = $("#zona");
 ["dragenter", "dragover"].forEach((e) => zona.addEventListener(e, (ev) => { ev.preventDefault(); zona.classList.add("sobre"); }));
@@ -149,7 +300,7 @@ zona.addEventListener("drop", (ev) => { ev.preventDefault(); if (ev.dataTransfer
 $("#archivo").addEventListener("change", (ev) => ev.target.files[0] && importar(ev.target.files[0]));
 
 async function importar(archivo) {
-  $("#revision").innerHTML = `<p class="ayuda">Revisando ${esc(archivo.name)}…</p>`;
+  $("#revision").innerHTML = `<p class="ayuda">${t("revisando", esc(archivo.name))}</p>`;
   const r = await fetch("/api/importar", { method: "POST", headers: { "x-nombre-archivo": encodeURIComponent(archivo.name) }, body: archivo });
   const datos = await r.json();
   if (!r.ok) { $("#revision").innerHTML = `<div class="mensaje error">${esc(datos.error)}</div>`; return; }
@@ -168,26 +319,27 @@ function pintarRevision() {
   const avisos = catalogo.problemas.filter((x) => x.nivel === "aviso");
   const variantes = catalogo.productos.reduce((n, p) => n + p.variantes.length, 0);
   let html = `<div class="resumen" style="margin-top:14px">
-    <span class="pill">${catalogo.productos.length} productos · ${variantes} variantes</span>
-    <span class="pill ${errores.length ? "error" : "ok"}">${errores.length ? `${errores.length} errores` : "Sin errores"}</span>
-    ${avisos.length ? `<span class="pill aviso">${avisos.length} avisos</span>` : ""}
+    <span class="pill">${t("resumen", catalogo.productos.length, variantes)}</span>
+    <span class="pill ${errores.length ? "error" : "ok"}">${errores.length ? t("errores", errores.length) : t("sinErrores")}</span>
+    ${avisos.length ? `<span class="pill aviso">${t("avisos", avisos.length)}</span>` : ""}
   </div>`;
   if (catalogo.problemas.length) {
     html += `<ul class="problemas">${catalogo.problemas.map((x) =>
-      `<li class="${x.nivel}"><b>${x.nivel === "error" ? "Error" : "Aviso"}${x.fila ? ` · fila ${x.fila}` : ""}:</b> ${esc(x.mensaje)}</li>`).join("")}</ul>`;
+      `<li class="${x.nivel}"><b>${x.nivel === "error" ? t("error") : t("aviso")}${x.fila ? ` · ${t("fila")} ${x.fila}` : ""}:</b> ${esc(x.mensaje)}</li>`).join("")}</ul>`;
   }
-  if (errores.length) html += `<p class="ayuda">Puedes seguir: los productos con errores no se exportan. O corrige el Excel y vuelve a subirlo.</p>`;
+  if (errores.length) html += `<p class="ayuda">${t("puedesSeguir")}</p>`;
   $("#revision").innerHTML = html;
   $("#paso3").classList.toggle("bloqueado", !catalogo.productos.length);
   $("#paso4").classList.toggle("bloqueado", !catalogo.productos.length);
 }
 
 // ---------- Paso 3: IA ----------
-$("#proveedor").addEventListener("change", () => {
+function actualizarModelo() {
   const v = $("#proveedor").value;
   $("#campoUrl").hidden = v === "claude";
-  $("#modelo").placeholder = v === "claude" ? "Por defecto: claude-opus-5-5" : v === "ollama" ? "Ej.: llama3.1" : "Ej.: gpt-4o-mini";
-});
+  $("#modelo").placeholder = v === "claude" ? t("modeloClaude") : v === "ollama" ? t("modeloOllama") : t("modeloOpenai");
+}
+$("#proveedor").addEventListener("change", actualizarModelo);
 
 function configIa() {
   return {
@@ -201,7 +353,7 @@ async function ejecutarIa({ soloIds, sobrescribir } = {}) {
   boton.disabled = true;
   $("#barra").style.display = "block";
   $("#barra i").style.width = "0";
-  $("#estadoIa").innerHTML = `<p class="ayuda">Trabajando… esto toma unos segundos por producto.</p>`;
+  $("#estadoIa").innerHTML = `<p class="ayuda">${t("trabajando")}</p>`;
   const errores = [];
   try {
     const r = await fetch("/api/ia", {
@@ -232,7 +384,7 @@ async function ejecutarIa({ soloIds, sobrescribir } = {}) {
     const conPreguntas = catalogo.productos.filter((p) => p.preguntasIa?.length).length;
     $("#estadoIa").innerHTML = errores.length
       ? `<div class="mensaje error">${errores.map(esc).join("<br>")}</div>`
-      : `<div class="mensaje ok">Listo.${conPreguntas ? ` ${conPreguntas} producto(s) tienen preguntas para ti: respóndelas abajo.` : " Revisa los textos abajo; puedes editarlos."}</div>`;
+      : `<div class="mensaje ok">${t("listo")}${conPreguntas ? t("conPreguntas", conPreguntas) : t("revisaTextos")}</div>`;
   } catch (e) {
     $("#estadoIa").innerHTML = `<div class="mensaje error">${esc(e.message)}</div>`;
   } finally {
@@ -253,27 +405,27 @@ function pintarProductos() {
   $("#productos").innerHTML = catalogo.productos.map((p, i) => {
     const precio = Math.min(...p.variantes.map((v) => v.precio));
     const foto = p.imagenes[0] || p.variantes.find((v) => v.imagen)?.imagen;
-    const estado = conError.has(p.id) ? `<span class="pill error">Con errores</span>`
-      : p.preguntasIa?.length ? `<span class="pill aviso">${p.preguntasIa.length} pregunta(s)</span>`
-      : p.descripcion && p.tituloSeo ? `<span class="pill ok">Completo</span>` : `<span class="pill">Falta completar</span>`;
-    const preguntas = p.preguntasIa?.length ? `<div class="preguntas"><b>La IA necesita saber:</b>
-      ${p.preguntasIa.map((q, j) => `<label>${esc(q.pregunta)}<input data-resp="${i}:${j}" placeholder="Tu respuesta"></label>`).join("")}
-      <div><button class="sec" data-responder="${i}">Responder y regenerar</button></div></div>` : "";
+    const estado = conError.has(p.id) ? `<span class="pill error">${t("conErrores")}</span>`
+      : p.preguntasIa?.length ? `<span class="pill aviso">${t("preguntas", p.preguntasIa.length)}</span>`
+      : p.descripcion && p.tituloSeo ? `<span class="pill ok">${t("completo")}</span>` : `<span class="pill">${t("faltaCompletar")}</span>`;
+    const preguntas = p.preguntasIa?.length ? `<div class="preguntas"><b>${t("necesita")}</b>
+      ${p.preguntasIa.map((q, j) => `<label>${esc(q.pregunta)}<input data-resp="${i}:${j}" placeholder="${t("tuRespuesta")}"></label>`).join("")}
+      <div><button class="sec" data-responder="${i}">${t("responder")}</button></div></div>` : "";
     return `<details class="prod" data-id="${esc(p.id)}" ${abiertos.has(p.id) ? "open" : ""}>
       <summary>${foto ? `<img src="${esc(foto)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : `<img alt="">`}
-        <span class="t"><b>${esc(p.nombre || p.id)}</b><small>${p.variantes.length} variante(s) · desde ${precio.toLocaleString("es")} · ${esc(p.categoria || "sin categoría")}</small></span>${estado}</summary>
+        <span class="t"><b>${esc(p.nombre || p.id)}</b><small>${t("variantesDesde", p.variantes.length, precio.toLocaleString(lang === "pt" ? "pt-BR" : "es"))} · ${esc(p.categoria || t("sinCategoria"))}</small></span>${estado}</summary>
       <div class="cuerpo">
         ${preguntas}
-        <label>Notas para la IA<textarea data-campo="${i}:notasIa">${esc(p.notasIa)}</textarea></label>
-        <label>Descripción (HTML)<textarea data-campo="${i}:descripcion" rows="6">${esc(p.descripcion)}</textarea></label>
+        <label>${t("notasIa")}<textarea data-campo="${i}:notasIa">${esc(p.notasIa)}</textarea></label>
+        <label>${t("descripcionHtml")}<textarea data-campo="${i}:descripcion" rows="6">${esc(p.descripcion)}</textarea></label>
         ${p.descripcion ? `<div class="vista">${limpiarHtml(p.descripcion)}</div>` : ""}
         <div class="dos">
-          <label>Categoría<input data-campo="${i}:categoria" value="${esc(p.categoria)}"></label>
-          <label>Etiquetas (separadas por coma)<input data-campo="${i}:etiquetas" value="${esc(p.etiquetas.join(", "))}"></label>
+          <label>${t("categoria")}<input data-campo="${i}:categoria" value="${esc(p.categoria)}"></label>
+          <label>${t("etiquetas")}<input data-campo="${i}:etiquetas" value="${esc(p.etiquetas.join(", "))}"></label>
         </div>
         <div class="dos">
-          <label>Título SEO<input data-campo="${i}:tituloSeo" value="${esc(p.tituloSeo)}">${contador(p.tituloSeo, 60)}</label>
-          <label>Descripción SEO<input data-campo="${i}:descripcionSeo" value="${esc(p.descripcionSeo)}">${contador(p.descripcionSeo, 155)}</label>
+          <label>${t("tituloSeo")}<input data-campo="${i}:tituloSeo" value="${esc(p.tituloSeo)}">${contador(p.tituloSeo, 60)}</label>
+          <label>${t("descripcionSeo")}<input data-campo="${i}:descripcionSeo" value="${esc(p.descripcionSeo)}">${contador(p.descripcionSeo, 155)}</label>
         </div>
       </div>
     </details>`;
@@ -322,7 +474,7 @@ $("#productos").addEventListener("click", (ev) => {
 // ---------- Paso 4: exportar ----------
 function pintarPlataformas() {
   $("#plataformas").innerHTML = PLATAFORMAS.map((x) => `<div class="plataforma" id="pl-${x.id}">
-    <h3>${x.nombre}</h3><div><button data-exportar="${x.id}">Descargar CSV</button></div><div class="detalle"></div></div>`).join("");
+    <h3>${x.nombre}</h3><div><button data-exportar="${x.id}">${t("descargarCsv")}</button></div><div class="detalle"></div></div>`).join("");
 }
 
 function descargar(nombre, contenido, tipo) {
@@ -339,20 +491,22 @@ $("#plataformas").addEventListener("click", async (ev) => {
   const conError = idsConError();
   const productos = catalogo.productos.filter((p) => !conError.has(p.id));
   const caja = $(`#pl-${plataforma} .detalle`);
-  if (!productos.length) { caja.innerHTML = `<div class="avisos">No hay productos sin errores para exportar.</div>`; return; }
+  if (!productos.length) { caja.innerHTML = `<div class="avisos">${t("nadaQueExportar")}</div>`; return; }
   const r = await fetch("/api/exportar", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ productos, plataforma }) });
   const datos = await r.json();
   if (!r.ok) { caja.innerHTML = `<div class="avisos">${esc(datos.error)}</div>`; return; }
   descargar(datos.nombreArchivo, datos.contenido, "text/csv;charset=utf-8");
   caja.innerHTML = `<ol>${datos.instrucciones.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>
-    ${conError.size ? `<div class="avisos">Se omitieron ${conError.size} producto(s) con errores.</div>` : ""}
+    ${conError.size ? `<div class="avisos">${t("omitidos", conError.size)}</div>` : ""}
     ${datos.avisos.map((x) => `<div class="avisos">${esc(x)}</div>`).join("")}`;
 });
 
 $("#btnExcel").addEventListener("click", async () => {
-  const r = await fetch("/api/excel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ productos: catalogo.productos }) });
+  const r = await fetch("/api/excel", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ productos: catalogo.productos, idioma: lang }) });
   descargar("catalogo-completado.xlsx", await r.blob());
 });
+
+aplicarIdioma();
 </script>
 </body>
 </html>
