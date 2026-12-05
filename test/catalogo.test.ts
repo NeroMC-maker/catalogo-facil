@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import { aplicarResultado, completarCatalogo, type ProveedorIa } from "../src/ia/index.js";
 import { importarArchivo, importarTabla, leerCsv } from "../src/importador/index.js";
-import { numero } from "../src/importador/valores.js";
+import { codigoBarrasValido, numero } from "../src/importador/valores.js";
 import { shopify, tiendanube, woocommerce } from "../src/exportadores/index.js";
 import { EJEMPLOS } from "../src/plantilla/ejemplos.js";
 import { crearPlantilla, escribirCatalogo } from "../src/plantilla/excel.js";
@@ -24,6 +24,39 @@ describe("números escritos a mano", () => {
   it("vacío y basura", () => {
     expect(numero("")).toBeUndefined();
     expect(numero("gratis")).toBeNaN();
+  });
+});
+
+describe("códigos de barras EAN-13 / UPC", () => {
+  it.each([
+    ["5901234123457", true],
+    ["036000291452", true],
+    ["5901234123458", false],
+    ["036000291453", false],
+    ["12345678901", false],
+    ["590123412345A", false],
+    ["", false],
+  ])("valida %s", (codigo, esperado) => {
+    expect(codigoBarrasValido(codigo)).toBe(esperado);
+  });
+
+  it("avisa por fila cuando el código de barras es inválido", () => {
+    const c = importarTabla([
+      ["ID producto", "Nombre *", "Precio *", "Código de barras"],
+      ["valido", "Producto válido", "100", "5901234123457"],
+      ["invalido", "Producto inválido", "100", "5901234123458"],
+    ]);
+
+    expect(c.problemas.filter((x) => x.nivel === "error")).toEqual([]);
+    expect(c.problemas).toContainEqual(
+      expect.objectContaining({
+        nivel: "aviso",
+        fila: 3,
+        producto: "invalido",
+        mensaje: expect.stringContaining("dígito verificador"),
+      }),
+    );
+    expect(c.problemas.some((x) => x.fila === 2 && x.mensaje.includes("código de barras"))).toBe(false);
   });
 });
 

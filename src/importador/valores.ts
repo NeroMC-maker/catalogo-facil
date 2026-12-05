@@ -78,3 +78,21 @@ export function esEnlaceValido(url: string): boolean {
     return false;
   }
 }
+
+/**
+ * Comprueba el dígito verificador de un GTIN-12 (UPC) o GTIN-13 (EAN).
+ * https://www.gs1.org/services/how-calculate-check-digit-manually
+ */
+export function codigoBarrasValido(codigo: string): boolean {
+  const valor = codigo.trim();
+  if (!/^\d{12}$|^\d{13}$/.test(valor)) return false;
+
+  let suma = 0;
+  let peso = 3;
+  for (let i = valor.length - 2; i >= 0; i--) {
+    suma += Number(valor[i]) * peso;
+    peso = peso === 3 ? 1 : 3;
+  }
+  const digitoEsperado = (10 - (suma % 10)) % 10;
+  return Number(valor[valor.length - 1]) === digitoEsperado;
+}
